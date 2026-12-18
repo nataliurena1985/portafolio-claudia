@@ -1018,3 +1018,207 @@ a.contact-card:hover .contact-card__arrow {
 section[id] {
   scroll-margin-top: 88px;
 }
+
+/* ===========================
+   CONTACT FORM
+   =========================== */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
+  gap: 28px;
+  align-items: start;
+}
+.contact-form {
+  padding: 30px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.field--full {
+  grid-column: 1 / -1;
+}
+.field__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.field__label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #e7eefb;
+}
+.field__counter {
+  font-size: 0.76rem;
+  color: #9fb0ce;
+  font-variant-numeric: tabular-nums;
+}
+.field__counter.is-limit {
+  color: #ffb0a8;
+}
+.field__input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 0.94rem;
+  color: #f4f7ff;
+  background: rgba(8, 14, 32, 0.55);
+  border: 1px solid rgba(140, 175, 255, 0.22);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.field__input::placeholder {
+  color: #7f8eaa;
+}
+.field__input:hover {
+  border-color: rgba(90, 176, 255, 0.42);
+}
+.field__input:focus {
+  border-color: #5ab0ff;
+  box-shadow: 0 0 0 4px rgba(90, 176, 255, 0.14);
+  background: rgba(10, 18, 40, 0.8);
+}
+.field__input--select {
+  cursor: pointer;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #9fc5ff 50%),
+    linear-gradient(135deg, #9fc5ff 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) calc(50% - 2px),
+    calc(100% - 14px) calc(50% - 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 42px;
+}
+.field__input--select option {
+  background: #121b38;
+  color: #f4f7ff;
+}
+.field__input--textarea {
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.7;
+}
+
+.form-feedback {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.form-feedback--success {
+  color: #c9f3df;
+  background: rgba(52, 199, 127, 0.12);
+  border: 1px solid rgba(52, 199, 127, 0.3);
+}
+.form-feedback--error {
+  color: #ffd2cd;
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.28);
+}
+
+.form-actions {
+  margin-top: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.form-submit {
+  min-width: 210px;
+  justify-content: center;
+}
+.form-submit:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.form-privacy {
+  flex: 1;
+  min-width: 240px;
+  font-size: 0.8rem;
+  color: #aebcda;
+  line-height: 1.75;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  max-width: 520px;
+}
+.form-privacy__lock {
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.contact-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.contact-note {
+  padding: 24px;
+}
+.contact-note__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f5f8ff;
+  margin-bottom: 14px;
+}
+.contact-note__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.contact-note__list li {
+  position: relative;
+  padding-left: 18px;
+  color: #cfd9ec;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.contact-note__list li::before {
+  content: "▹";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #6ec0ff;
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .field--full {
+    grid-column: span 1;
+  }
+  .contact-form {
+    padding: 22px;
+  }
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .form-privacy {
+    max-width: none;
+  }
+}

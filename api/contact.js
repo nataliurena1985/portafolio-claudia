@@ -1,0 +1,70 @@
+import { createClient } from "@supabase/supabase-js";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TIPOS = new Set(["Oferta laboral", "Freelance", "Consultoría", "Charla", "Otra"]);
+const MAX = { nombre: 120, email: 254, empresa: 160, stack: 200, disponibilidad: 120, presupuesto: 120, mensaje: 500 };
+
+function clean(value, max) {
+  if (typeof value !== "string") return "";
+  return value.trim().slice(0, max);
+}
+
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
+    return res.status(405).json({ error: "Método no permitido." });
+  }
+
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_KEY;
+  if (!supabaseUrl || !serviceKey) {
+    console.error("Missing SUPABASE_URL or SUPABASE_SERVICE_KEY");
+    return res.status(500).json({ error: "Configuración del servidor incompleta." });
+  }
+
+  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+
+  const data = {
+    nombre: clean(body.nombre, MAX.nombre),
+    email: clean(body.email, MAX.email).toLowerCase(),
+    empresa: clean(body.empresa, MAX.empresa) || null,
+    tipo: clean(body.tipo, 40),
+    stack: clean(body.stack, MAX.stack) || null,
+    disponibilidad: clean(body.disponibilidad, MAX.disponibilidad) || null,
+    presupuesto: clean(body.presupuesto, MAX.presupuesto) || null,
+    mensaje: clean(body.mensaje, MAX.mensaje),
+    origen: "portfolio",
+    leido: false,
+  };
+
+  // Validación
+  const errors = [];
+  if (!data.nombre) errors.push("El nombre es obligatorio.");
+  if (!data.email) errors.push("El email es obligatorio.");
+  else if (!EMAIL_RE.test(data.email)) errors.push("El email no es válido.");
+  if (!data.tipo) errors.push("El tipo de consulta es obligatorio.");
+  else if (!TIPOS.has(data.tipo)) errors.push("El tipo de consulta no es válido.");
+  if (!data.mensaje) errors.push("El mensaje es obligatorio.");
+  else if (data.mensaje.length > MAX.mensaje) errors.push("El mensaje supera los 500 caracteres.");
+
+  if (errors.length > 0) {
+    return res.status(400).json({ error: errors[0], errors });
+  }
+
+  try {
+    const supabase = createClient(supabaseUrl, serviceKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+
+    const { error } = await supabase.from("contactos").insert([data]);
+    if (error) {
+      console.error("Supabase insert error:", error);
+      return res.status(500).json({ error: "No se pudo guardar la solicitud. Intentá de nuevo." });
+    }
+
+    return res.status(200).json({ ok: true, message: "Solicitud enviada correctamente." });
+  } catch (err) {
+    console.error("Contact API error:", err);
+    return res.status(500).json({ error: "Error interno del servidor." });
+  }
+}
