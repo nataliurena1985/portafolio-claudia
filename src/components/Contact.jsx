@@ -44,7 +44,9 @@ export default function Contact() {
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        throw new Error(data.error || `No se pudo enviar la solicitud (HTTP ${res.status}).`);
+        const msg = data.error || `No se pudo enviar la solicitud (HTTP ${res.status}).`;
+        const detail = data.detail ? ` (${data.detail})` : "";
+        throw new Error(msg + detail);
       }
 
       setStatus("success");

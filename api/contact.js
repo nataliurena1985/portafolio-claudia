@@ -16,10 +16,20 @@ export default async function handler(req, res) {
   }
 
   const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_KEY;
+  const serviceKey =
+    process.env.SUPABASE_SERVICE_KEY ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SERVICE_ROLE;
+
   if (!supabaseUrl || !serviceKey) {
-    console.error("Missing SUPABASE_URL or SUPABASE_SERVICE_KEY");
-    return res.status(500).json({ error: "Configuración del servidor incompleta." });
+    const missing = [];
+    if (!supabaseUrl) missing.push("SUPABASE_URL");
+    if (!serviceKey) missing.push("SUPABASE_SERVICE_KEY");
+    console.error("Missing env vars:", missing.join(", "));
+    return res.status(500).json({
+      error: "Configuración del servidor incompleta.",
+      missing,
+    });
   }
 
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
@@ -59,7 +69,10 @@ export default async function handler(req, res) {
     const { error } = await supabase.from("contactos").insert([data]);
     if (error) {
       console.error("Supabase insert error:", error);
-      return res.status(500).json({ error: "No se pudo guardar la solicitud. Intentá de nuevo." });
+      return res.status(500).json({
+        error: "No se pudo guardar la solicitud. Intentá de nuevo.",
+        detail: error.message || String(error),
+      });
     }
 
     return res.status(200).json({ ok: true, message: "Solicitud enviada correctamente." });
