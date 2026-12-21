@@ -9,6 +9,22 @@ function clean(value, max) {
   return value.trim().slice(0, max);
 }
 
+function looksLikePublishableKey(key) {
+  if (!key) return false;
+  if (key.startsWith("sb_publishable_")) return true;
+  // Legacy Supabase JWT keys: decode payload to detect anon role.
+  const parts = key.split(".");
+  if (parts.length === 3) {
+    try {
+      const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+      if (payload && payload.role === "anon") return true;
+    } catch {
+      // ignore decode errors
+    }
+  }
+  return false;
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -29,6 +45,12 @@ export default async function handler(req, res) {
     return res.status(500).json({
       error: "Configuración del servidor incompleta.",
       missing,
+    });
+  }
+
+  if (looksLikePublishableKey(serviceKey)) {
+    return res.status(500).json({
+      error: "La key configurada en Vercel es la publishable/anon (pública). Tenés que usar la Secret key (service role) en SUPABASE_SERVICE_KEY.",
     });
   }
 
@@ -69,9 +91,14 @@ export default async function handler(req, res) {
     const { error } = await supabase.from("contactos").insert([data]);
     if (error) {
       console.error("Supabase insert error:", error);
+      const detail = error.message || String(error);
+      const hint =
+        /permission denied/i.test(detail)
+          ? " Revisá que SUPABASE_SERVICE_KEY sea la Secret key (service_role), no la Publishable/anon."
+          : "";
       return res.status(500).json({
         error: "No se pudo guardar la solicitud. Intentá de nuevo.",
-        detail: error.message || String(error),
+        detail: detail + hint,
       });
     }
 
