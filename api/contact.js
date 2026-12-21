@@ -31,11 +31,13 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Método no permitido." });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey =
+  const supabaseUrl = (process.env.SUPABASE_URL || "").trim();
+  const serviceKey = (
     process.env.SUPABASE_SERVICE_KEY ||
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_SERVICE_ROLE;
+    process.env.SUPABASE_SERVICE_ROLE ||
+    ""
+  ).trim();
 
   if (!supabaseUrl || !serviceKey) {
     const missing = [];
@@ -48,9 +50,18 @@ export default async function handler(req, res) {
     });
   }
 
-  if (looksLikePublishableKey(serviceKey)) {
+  const keyKind = looksLikePublishableKey(serviceKey)
+    ? "publishable"
+    : serviceKey.startsWith("sb_secret_")
+      ? "secret"
+      : serviceKey.split(".").length === 3
+        ? "jwt"
+        : "unknown";
+
+  if (keyKind === "publishable") {
     return res.status(500).json({
       error: "La key configurada en Vercel es la publishable/anon (pública). Tenés que usar la Secret key (service role) en SUPABASE_SERVICE_KEY.",
+      keyKind,
     });
   }
 
@@ -94,11 +105,12 @@ export default async function handler(req, res) {
       const detail = error.message || String(error);
       const hint =
         /permission denied/i.test(detail)
-          ? " Revisá que SUPABASE_SERVICE_KEY sea la Secret key (service_role), no la Publishable/anon."
+          ? " Revisá que SUPABASE_SERVICE_KEY sea la Secret key real (Settings > API > Secret keys), que la tabla 'contactos' exista en el mismo proyecto, y que hayas hecho Redeploy en Vercel después de cambiar la variable."
           : "";
       return res.status(500).json({
         error: "No se pudo guardar la solicitud. Intentá de nuevo.",
         detail: detail + hint,
+        keyKind,
       });
     }
 
