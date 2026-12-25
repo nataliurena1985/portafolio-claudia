@@ -1,5 +1,7 @@
 ﻿# Portafolio - Claudia Ureña
 
+<img src="src/assets/foto-curriculum.png" alt="Foto de Claudia Ureña" width="180" />
+
 Portafolio personal desarrollado con React + Vite para presentar mi perfil como **Data Engineer | Python | SQL | Azure | Big Data**.
 
 Incluye secciones de presentación, habilidades, experiencia, proyectos, educación y un formulario de contacto conectado a Supabase mediante una API serverless en Vercel.
@@ -7,7 +9,7 @@ Incluye secciones de presentación, habilidades, experiencia, proyectos, educaci
 ## Demo / Deploy
 
 - Repositorio: https://github.com/nataliurena1985/portafolio-claudia
-- Producción: (configurar en Vercel importando este repo)
+- Producción: https://portafolio-claudia-git-main-nataliurena1985s-projects.vercel.app/
 
 ## Tecnologías usadas
 
