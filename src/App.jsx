@@ -1,4 +1,4 @@
-import "./App.css";
+﻿import "./App.css";
 import { useEffect, useState } from "react";
 import ClipLoader from "react-spinners/ClipLoader";
 import Navbar from "./components/Navbar";
@@ -12,11 +12,10 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 function App() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 900);
-    return () => clearTimeout(timer);
+    // Loader corto opcional; se desactiva por defecto para evitar pantalla en blanco si falla algo.
   }, []);
 
   if (loading) {
