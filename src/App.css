@@ -1325,3 +1325,15 @@ section[id] {
   letter-spacing: 0.02em;
 }
 
+/* pulse for timeline dots */
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(154,140,255,0.12), 0 0 18px rgba(154,140,255,0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(154,140,255,0.10), 0 0 28px rgba(154,140,255,0.75); }
+}
+
+.skill-card__tags .tag,
+.project-card__tags .tag,
+.tag {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 500;
+}
