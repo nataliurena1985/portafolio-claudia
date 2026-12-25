@@ -1,6 +1,6 @@
 import "./App.css";
 import { useEffect, useState } from "react";
-import ClipLoader from "react-spinners/ClipLoader";
+import { ClipLoader } from "react-spinners";
 import { ThemeProvider, CssBaseline } from "@mui/material";
 import { theme } from "./theme";
 import Navbar from "./components/Navbar";
