@@ -13,10 +13,9 @@ const columns = [
     headerName: "Stack",
     flex: 1.6,
     minWidth: 260,
-    sortable: false,
     renderCell: (params) => (
       <Box sx={{ display: "flex", gap: 0.75, flexWrap: "wrap", py: 1 }}>
-        {params.value.map((t) => (
+        {(params.row.stackTags || []).map((t) => (
           <Chip
             key={t}
             label={t}
@@ -45,7 +44,8 @@ export default function Projects() {
         title: p.title,
         type: p.type || "Data",
         year: p.year || 2024,
-        stack: p.tags,
+        stack: (p.tags || []).join(", "),
+        stackTags: p.tags || [],
       })),
     []
   );
@@ -75,6 +75,7 @@ export default function Projects() {
             <DataGrid
               rows={rows}
               columns={columns}
+              autoHeight
               getRowHeight={() => "auto"}
               disableRowSelectionOnClick={false}
               onRowClick={(params) => setSelectedId(String(params.id))}
@@ -101,7 +102,8 @@ export default function Projects() {
                 "& .MuiDataGrid-row.Mui-selected": { backgroundColor: "rgba(154,140,255,0.14)" },
                 "& .MuiDataGrid-row.Mui-selected:hover": { backgroundColor: "rgba(154,140,255,0.18)" },
                 "& .MuiDataGrid-footerContainer": { borderTop: "1px solid rgba(170,160,255,0.18)" },
-                "& .MuiTablePagination-root, & .MuiIconButton-root": { color: "#d8d2f2" },
+                "& .MuiTablePagination-root, & .MuiIconButton-root, & .MuiSvgIcon-root": { color: "#d8d2f2" },
+                "& .MuiDataGrid-toolbarContainer .MuiButton-root": { color: "#d8d2f2" },
               }}
             />
           </Box>
@@ -133,7 +135,7 @@ export default function Projects() {
 
             {selected.pipeline && (
               <Box sx={{ mb: 2.5, mt: 0.5 }}>
-                <Typography sx={{ color: "#f3f1ff", fontWeight: 600, mb: 1.5 }}>
+                <Typography sx={{ color: "#f3f1ff", fontWeight: 600, mb: 1.5, fontFamily: "Inter, sans-serif" }}>
                   Pipeline ETL
                 </Typography>
                 <Stepper alternativeLabel activeStep={selected.pipeline.length - 1}>
