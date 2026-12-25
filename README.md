@@ -14,7 +14,7 @@ Incluye secciones de presentación, habilidades, experiencia, proyectos, educaci
 - **React 19 + Vite**: base del frontend.
 - **JavaScript (ES Modules)**.
 - **CSS** personalizado (tema oscuro, responsive, animaciones/estilos propios).
-- **MUI (Material UI)** (`@mui/material`, `@mui/lab`, `@mui/x-data-grid`, `@emotion/react`, `@emotion/styled`): componentes puntuales para mejorar la UI (`Timeline`, `Stepper`, `DataGrid`, `Skeleton`, `Alert` + `Snackbar`).
+- **MUI (Material UI)** (`@mui/material`, `@mui/lab`, `@emotion/react`, `@emotion/styled`): componentes puntuales para mejorar la UI (`Timeline`, `Stepper`, `Skeleton`, `Alert` + `Snackbar`).
 - **react-spinners**: loader de carga inicial (`ClipLoader`, importado como export nombrado desde `react-spinners`).
 - **react-icons**: iconos (LinkedIn, Email/Gmail, ubicación, etc.).
 - **Tipografía**: **Inter** (títulos 700, subtítulos 600, body 400) y **JetBrains Mono 500** para skills/tags (cargadas en `index.html`).
@@ -26,7 +26,7 @@ Incluye secciones de presentación, habilidades, experiencia, proyectos, educaci
 - Hero con foto de perfil (`src/assets/foto-curriculum.png`) y CTAs de contacto.
 - Secciones: Sobre mí, Habilidades, Experiencia, Proyectos, Educación y Contacto.
 - **Experiencia**: `@mui/lab` `Timeline` vertical alternado con puntos animados (color primary) y `Skeleton` durante la carga.
-- **Proyectos**: `DataGrid` filtrable/ordenable por stack, año y tipo (Data / AI / Web); selección de fila muestra el detalle. En **Segmentación de Clientes – Wide World Importers**, `Stepper` con el pipeline `Extract → Transform → Validate → Load → Dashboard`.
+- **Proyectos**: tarjetas con el detalle completo de cada proyecto; en **Segmentación de Clientes – Wide World Importers**, `Stepper` con el pipeline `Extract → Transform → Validate → Load → Dashboard`.
 - Formulario de contacto con validación, estados de carga/éxito/error, feedback con `Alert` + `Snackbar` y guardado en Supabase.
 - Loader inicial con `react-spinners` (`ClipLoader`).
 - Diseño responsive y paleta violeta + menta.
@@ -38,12 +38,10 @@ Incluye secciones de presentación, habilidades, experiencia, proyectos, educaci
   - `src/components/Experience.jsx`: controla el estado `loading` del `Skeleton`.
   - `src/components/Contact.jsx`: maneja estado del formulario, estado de envío (`idle/loading/success/error`), mensajes y snackbar.
   - `src/components/Navbar.jsx`: maneja apertura/cierre del menú mobile y estado de scroll.
-  - `src/components/Projects.jsx`: maneja la fila seleccionada del `DataGrid`.
 - **`useEffect`**
   - `src/App.jsx`: temporizador para ocultar el loader inicial al montar la app (con cleanup del `setTimeout`).
   - `src/components/Experience.jsx`: temporizador para finalizar el loading state (con cleanup).
   - `src/components/Navbar.jsx`: escucha el evento `scroll` para cambiar el estilo del navbar (con cleanup del listener).
-- **`useMemo`**: `src/components/Projects.jsx` construye las filas del `DataGrid`.
 
 ## Estructura del proyecto
 
@@ -135,7 +133,7 @@ npx vercel dev
 - Mejora visual del diseño (tema oscuro, contraste, estilos).
 - Integración de formulario de contacto con Supabase + API en Vercel.
 - Incorporación de foto de perfil en el hero.
-- Integración de MUI (`Timeline`, `Stepper`, `DataGrid`, `Skeleton`, `Alert` + `Snackbar`) y tema oscuro acorde a la nueva paleta.
+- Integración de MUI (`Timeline`, `Stepper`, `Skeleton`, `Alert` + `Snackbar`) y tema oscuro acorde a la nueva paleta.
 - Integración de `react-spinners` para loader inicial (export nombrado para compatibilidad con Vite).
 - Tipografía Inter + JetBrains Mono.
-- Uso de hooks `useState`, `useEffect` y `useMemo` en la UI.
+- Uso de hooks `useState` y `useEffect` en la UI.
