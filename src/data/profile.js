@@ -96,6 +96,20 @@ export const profile = {
   ],
   projects: [
     {
+      title: "Sales Data Engineering",
+      description:
+        "Pipeline ETL end-to-end para procesamiento y análisis de datos de ventas, desde la ingesta hasta la visualización.",
+      bullets: [
+        "Extracción de datos desde fuentes múltiples y carga en capas de ingesta.",
+        "Transformación, validación y modelado para análisis confiable de métricas comerciales.",
+        "Disponibilización en dashboard para seguimiento de indicadores de negocio.",
+      ],
+      tags: ["Python", "SQL", "ETL", "Data Pipeline", "Dashboard"],
+      year: 2025,
+      type: "Data",
+      pipeline: ["Extract", "Transform", "Validate", "Load", "Dashboard"],
+    },
+    {
       title: "Segmentación de Clientes – Wide World Importers",
       description:
         "Solución de análisis de datos para optimizar ventas y segmentar clientes mediante indicadores KPI.",
@@ -104,6 +118,8 @@ export const profile = {
         "Procesamiento y transformación con Azure Databricks y SQL, generando archivos CSV para su análisis.",
       ],
       tags: ["Azure Data Factory", "ADLS", "Databricks", "SQL", "ETL"],
+      year: 2024,
+      type: "Data",
     },
     {
       title: "Heladería Tucán – E-commerce",
@@ -114,6 +130,8 @@ export const profile = {
         "Integración de Firebase y Cloud Firestore para la gestión de datos.",
       ],
       tags: ["React", "Redux", "Firebase", "JavaScript"],
+      year: 2023,
+      type: "Web",
     },
     {
       title: "Call Center de Servicios de Internet",
@@ -124,6 +142,8 @@ export const profile = {
         "Gestión de datos en Microsoft Dataverse y funciones para facturación, planes, autorizaciones y tickets.",
       ],
       tags: ["Power Apps", "Dataverse", "Automatización"],
+      year: 2024,
+      type: "Web",
     },
     {
       title: "Programación Médica y Atención al Paciente – BI",
@@ -134,6 +154,8 @@ export const profile = {
         "Dashboards interactivos en Power BI para analizar citas, productividad médica, demanda y eficiencia.",
       ],
       tags: ["Power BI", "DAX", "Data Mart", "KPI"],
+      year: 2025,
+      type: "Data",
     },
     {
       title: "LoWiCon – Sistema de Monitoreo Edilicio",
@@ -144,6 +166,8 @@ export const profile = {
         "Integración de sensores para supervisar bombas, calderas y flotadores, con validación mediante KPI.",
       ],
       tags: ["IoT", "ESP8266", "Firebase", "HTML", "Bootstrap"],
+      year: 2023,
+      type: "Web",
     },
   ],
   education: [
@@ -167,5 +191,8 @@ export const profile = {
     "AWS · Azure · Databricks con Azure",
     "Diseño Web · Node · React",
   ],
-  languages: [{ name: "Inglés", level: "B2 (Intermedio)" }, { name: "Español", level: "Nativo" }],
+  languages: [
+    { name: "Inglés", level: "B2 (Intermedio)" },
+    { name: "Español", level: "Nativo" },
+  ],
 };

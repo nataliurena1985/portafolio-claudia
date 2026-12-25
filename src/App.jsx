@@ -1,6 +1,8 @@
-﻿import "./App.css";
+import "./App.css";
 import { useEffect, useState } from "react";
 import ClipLoader from "react-spinners/ClipLoader";
+import { ThemeProvider, CssBaseline } from "@mui/material";
+import { theme } from "./theme";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -12,37 +14,39 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 function App() {
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Loader corto opcional; se desactiva por defecto para evitar pantalla en blanco si falla algo.
+    const timer = setTimeout(() => setLoading(false), 700);
+    return () => clearTimeout(timer);
   }, []);
 
-  if (loading) {
-    return (
-      <div className="app-loader" role="status" aria-live="polite" aria-label="Cargando portfolio">
-        <div className="app-loader__inner">
-          <ClipLoader color="#5ab0ff" size={56} speedMultiplier={0.9} />
-          <p className="app-loader__text">Cargando portfolio...</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="app">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Education />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      {loading ? (
+        <div className="app-loader" role="status" aria-live="polite" aria-label="Cargando portfolio">
+          <div className="app-loader__inner">
+            <ClipLoader color="#9a8cff" size={56} speedMultiplier={0.9} />
+            <p className="app-loader__text">Cargando portfolio...</p>
+          </div>
+        </div>
+      ) : (
+        <div className="app">
+          <Navbar />
+          <main>
+            <Hero />
+            <About />
+            <Skills />
+            <Experience />
+            <Projects />
+            <Education />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+      )}
+    </ThemeProvider>
   );
 }
 
