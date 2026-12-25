@@ -1,5 +1,6 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaPaperPlane } from "react-icons/fa";
+import { Alert, Snackbar } from "@mui/material";
 import { profile } from "../data/profile";
 
 const INITIAL = {
@@ -20,6 +21,7 @@ export default function Contact() {
   const [form, setForm] = useState(INITIAL);
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
   const [feedback, setFeedback] = useState("");
+  const [snack, setSnack] = useState({ open: false, severity: "success", message: "" });
 
   const onChange = (e) => {
     const { name, value } = e.target;
@@ -49,12 +51,16 @@ export default function Contact() {
         throw new Error(msg + detail);
       }
 
+      const okMsg = "¡Gracias! Tu solicitud fue enviada. Te responderé pronto.";
       setStatus("success");
-      setFeedback("¡Gracias! Tu solicitud fue enviada. Te responderé pronto.");
+      setFeedback(okMsg);
+      setSnack({ open: true, severity: "success", message: okMsg });
       setForm(INITIAL);
     } catch (err) {
+      const errMsg = err.message || "Ocurrió un error al enviar. Intentá nuevamente.";
       setStatus("error");
-      setFeedback(err.message || "Ocurrió un error al enviar. Intentá nuevamente.");
+      setFeedback(errMsg);
+      setSnack({ open: true, severity: "error", message: errMsg });
     }
   };
 
@@ -193,13 +199,18 @@ export default function Contact() {
             </div>
 
             {feedback && (
-              <p
-                className={`form-feedback ${status === "success" ? "form-feedback--success" : "form-feedback--error"}`}
-                role="status"
-                aria-live="polite"
+              <Alert
+                severity={status === "success" ? "success" : "error"}
+                variant="outlined"
+                sx={{
+                  mt: 2.25,
+                  borderRadius: 2,
+                  alignItems: "flex-start",
+                  backgroundColor: status === "success" ? "rgba(52, 199, 127, 0.08)" : "rgba(255, 107, 107, 0.08)",
+                }}
               >
                 {feedback}
-              </p>
+              </Alert>
             )}
 
             <div className="form-actions">
@@ -267,6 +278,22 @@ export default function Contact() {
             </div>
           </div>
         </div>
+
+        <Snackbar
+          open={snack.open}
+          autoHideDuration={5000}
+          onClose={() => setSnack((s) => ({ ...s, open: false }))}
+          anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+        >
+          <Alert
+            onClose={() => setSnack((s) => ({ ...s, open: false }))}
+            severity={snack.severity}
+            variant="filled"
+            sx={{ width: "100%", boxShadow: "0 10px 30px rgba(0,0,0,0.35)" }}
+          >
+            {snack.message}
+          </Alert>
+        </Snackbar>
       </div>
     </section>
   );
