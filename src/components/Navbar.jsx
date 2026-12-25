@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { FaLinkedin, FaEnvelope, FaBars, FaTimes } from "react-icons/fa";
 import { AppBar, Toolbar, IconButton, Drawer, Box, Button, Tooltip } from "@mui/material";
 import { profile } from "../data/profile";

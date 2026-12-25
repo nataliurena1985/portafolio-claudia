@@ -1,4 +1,4 @@
-﻿import { FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaChevronDown } from "react-icons/fa";
+import { FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaChevronDown } from "react-icons/fa";
 import { profile } from "../data/profile";
 import fotoPerfil from "../assets/foto-curriculum.png";
 

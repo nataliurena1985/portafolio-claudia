@@ -1,4 +1,4 @@
-﻿import "./App.css";
+import "./App.css";
 import { useEffect, useState } from "react";
 import ClipLoader from "react-spinners/ClipLoader";
 import Navbar from "./components/Navbar";
