@@ -1,4 +1,6 @@
-import "./App.css";
+﻿import "./App.css";
+import { useEffect, useState } from "react";
+import ClipLoader from "react-spinners/ClipLoader";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -10,6 +12,24 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 900);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="app-loader" role="status" aria-live="polite" aria-label="Cargando portfolio">
+        <div className="app-loader__inner">
+          <ClipLoader color="#5ab0ff" size={56} speedMultiplier={0.9} />
+          <p className="app-loader__text">Cargando portfolio...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="app">
       <Navbar />
