@@ -26,7 +26,7 @@ Incluye secciones de presentación, habilidades, experiencia, proyectos, educaci
 - Hero con foto de perfil (`src/assets/foto-curriculum.png`) y CTAs de contacto.
 - Secciones: Sobre mí, Habilidades, Experiencia, Proyectos, Educación y Contacto.
 - **Experiencia**: `@mui/lab` `Timeline` vertical alternado con puntos animados (color primary) y `Skeleton` durante la carga.
-- **Proyectos**: `DataGrid` filtrable/ordenable por stack, año y tipo (Data / AI / Web); selección de fila muestra el detalle. En **Sales Data Engineering**, `Stepper` con el pipeline `Extract → Transform → Validate → Load → Dashboard`.
+- **Proyectos**: `DataGrid` filtrable/ordenable por stack, año y tipo (Data / AI / Web); selección de fila muestra el detalle. En **Segmentación de Clientes – Wide World Importers**, `Stepper` con el pipeline `Extract → Transform → Validate → Load → Dashboard`.
 - Formulario de contacto con validación, estados de carga/éxito/error, feedback con `Alert` + `Snackbar` y guardado en Supabase.
 - Loader inicial con `react-spinners` (`ClipLoader`).
 - Diseño responsive y paleta violeta + menta.

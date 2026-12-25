@@ -96,76 +96,63 @@ export const profile = {
   ],
   projects: [
     {
-      title: "Sales Data Engineering",
+      title: "Segmentación de Clientes – Wide World Importers",
       description:
-        "Pipeline ETL end-to-end para procesamiento y análisis de datos de ventas, desde la ingesta hasta la visualización.",
+        "Desarrollo de una solución de análisis de datos para optimizar ventas y segmentar clientes mediante indicadores KPI.",
       bullets: [
-        "Extracción de datos desde fuentes múltiples y carga en capas de ingesta.",
-        "Transformación, validación y modelado para análisis confiable de métricas comerciales.",
-        "Disponibilización en dashboard para seguimiento de indicadores de negocio.",
+        "Implementación de procesos ETL con Azure Data Factory para integrar datos desde SQL Server hacia Azure Data Lake Storage (ADLS) en formato Parquet.",
+        "Procesamiento y transformación de datos con Azure Databricks y SQL, generando archivos CSV para su análisis.",
       ],
-      tags: ["Python", "SQL", "ETL", "Data Pipeline", "Dashboard"],
-      year: 2025,
+      tags: ["Azure Data Factory", "SQL Server", "ADLS", "Parquet", "Azure Databricks", "SQL", "CSV", "KPI", "ETL"],
+      year: 2024,
       type: "Data",
       pipeline: ["Extract", "Transform", "Validate", "Load", "Dashboard"],
     },
     {
-      title: "Segmentación de Clientes – Wide World Importers",
+      title: "Heladería Tucán – Desarrollo de E-commerce",
       description:
-        "Solución de análisis de datos para optimizar ventas y segmentar clientes mediante indicadores KPI.",
+        "Desarrollo de una aplicación web para una heladería artesanal, orientada a la presentación de productos y compras online.",
       bullets: [
-        "Procesos ETL con Azure Data Factory integrando datos desde SQL Server hacia Azure Data Lake Storage (ADLS) en formato Parquet.",
-        "Procesamiento y transformación con Azure Databricks y SQL, generando archivos CSV para su análisis.",
+        "Implementación de interfaces con React.js y React Router, utilizando componentes reutilizables, Context API y Redux para gestionar el carrito de compras.",
+        "Integración de Firebase y Cloud Firestore para la gestión de datos. Tecnologías: JavaScript, CSS y Vercel.",
       ],
-      tags: ["Azure Data Factory", "ADLS", "Databricks", "SQL", "ETL"],
-      year: 2024,
-      type: "Data",
-    },
-    {
-      title: "Heladería Tucán – E-commerce",
-      description:
-        "Aplicación web para una heladería artesanal, orientada a la presentación de productos y compras online.",
-      bullets: [
-        "Interfaces con React.js y React Router, componentes reutilizables, Context API y Redux para el carrito.",
-        "Integración de Firebase y Cloud Firestore para la gestión de datos.",
-      ],
-      tags: ["React", "Redux", "Firebase", "JavaScript"],
+      tags: ["React.js", "React Router", "Context API", "Redux", "Firebase", "Cloud Firestore", "JavaScript", "CSS", "Vercel"],
       year: 2023,
       type: "Web",
     },
     {
       title: "Call Center de Servicios de Internet",
       description:
-        "Aplicación para optimizar la atención al cliente y la gestión de servicios de Internet.",
+        "Desarrollo de una aplicación para optimizar la atención al cliente y la gestión de servicios de Internet.",
       bullets: [
-        "Interfaces en Power Apps con autenticación y acceso por roles (Asesor y Supervisor).",
-        "Gestión de datos en Microsoft Dataverse y funciones para facturación, planes, autorizaciones y tickets.",
+        "Implementación de interfaces en Power Apps, con autenticación y acceso por roles (Asesor y Supervisor).",
+        "Gestión de datos en Microsoft Dataverse y desarrollo de funciones para facturación, planes, autorizaciones y tickets de seguimiento.",
       ],
-      tags: ["Power Apps", "Dataverse", "Automatización"],
+      tags: ["Power Apps", "Microsoft Dataverse", "Automatización", "Roles", "Facturación", "Tickets"],
       year: 2024,
       type: "Web",
     },
     {
-      title: "Programación Médica y Atención al Paciente – BI",
+      title: "Programación Médica y Atención al Paciente | Business Intelligence – Power BI",
       description:
-        "Análisis de datos de programación médica y atención de pacientes (consultas presenciales y teleconsultas).",
+        "Análisis de datos de programación médica y atención de pacientes, incluyendo consultas presenciales y teleconsultas del primer semestre de 2025.",
       bullets: [
-        "Modelo dimensional (Data Mart) con tablas de hechos y dimensiones, medidas DAX e indicadores KPI.",
-        "Dashboards interactivos en Power BI para analizar citas, productividad médica, demanda y eficiencia.",
+        "Diseño de un modelo dimensional (Data Mart), integrando tablas de hechos y dimensiones de profesionales, especialidades, servicios, actividades y calendario, con medidas DAX e indicadores KPI.",
+        "Desarrollo de dashboards interactivos en Power BI para analizar citas, productividad médica, demanda asistencial y eficiencia de la atención.",
       ],
-      tags: ["Power BI", "DAX", "Data Mart", "KPI"],
+      tags: ["Power BI", "DAX", "Data Mart", "KPI", "Business Intelligence"],
       year: 2025,
       type: "Data",
     },
     {
-      title: "LoWiCon – Sistema de Monitoreo Edilicio",
+      title: "LoWiCon – Proyecto Final UTN | Sistema de Monitoreo Edilicio",
       description:
-        "Proyecto final UTN: sistema de monitoreo y control remoto de instalaciones.",
+        "Diseño y desarrollo de un sistema de monitoreo y control remoto de instalaciones mediante ESP8266, Wifi y Firebase.",
       bullets: [
-        "Diseño con ESP8266, WiFi y Firebase; autenticación segura e interfaces web y Android con HTML y Bootstrap.",
-        "Integración de sensores para supervisar bombas, calderas y flotadores, con validación mediante KPI.",
+        "Implementación de autenticación segura e interfaces web y Android con HTML y Bootstrap, incorporando gráficos y monitoreo en tiempo real.",
+        "Integración de sensores para supervisar y controlar bombas, calderas y flotadores, realizando pruebas y validación mediante indicadores KPI.",
       ],
-      tags: ["IoT", "ESP8266", "Firebase", "HTML", "Bootstrap"],
+      tags: ["ESP8266", "WiFi", "Firebase", "HTML", "Bootstrap", "Android", "IoT", "KPI"],
       year: 2023,
       type: "Web",
     },
