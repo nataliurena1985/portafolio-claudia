@@ -1,5 +1,6 @@
-import { FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaChevronDown } from "react-icons/fa";
+﻿import { FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaChevronDown } from "react-icons/fa";
 import { profile } from "../data/profile";
+import fotoPerfil from "../assets/foto-curriculum.png";
 
 export default function Hero() {
   const scrollTo = (e, href) => {
@@ -17,39 +18,59 @@ export default function Hero() {
       </div>
 
       <div className="container hero__inner">
-        <p className="hero__eyebrow">
-          <span className="eyebrow-line" />
-          Hola, soy
-        </p>
-        <h1 className="hero__title">
-          Claudia <span className="accent">Ureña</span>
-        </h1>
-        <p className="hero__role">{profile.role}</p>
-        <p className="hero__summary">{profile.summary}</p>
+        <div className="hero__content">
+          <p className="hero__eyebrow">
+            <span className="eyebrow-line" />
+            Hola, soy
+          </p>
+          <h1 className="hero__title">
+            Claudia <span className="accent">Ureña</span>
+          </h1>
+          <p className="hero__role">{profile.role}</p>
+          <p className="hero__summary">{profile.summary}</p>
 
-        <div className="hero__actions">
-          <a className="btn btn--primary" href={`mailto:${profile.email}`}>
-            <FaEnvelope aria-hidden="true" />
-            <span>Escribime</span>
-          </a>
-          <a
-            className="btn btn--outline"
-            href={profile.linkedin}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <FaLinkedin aria-hidden="true" />
-            <span>LinkedIn</span>
-          </a>
-          <a className="btn btn--ghost" href="#proyectos" onClick={(e) => scrollTo(e, "#proyectos")}>
-            Ver proyectos
-          </a>
+          <div className="hero__actions">
+            <a className="btn btn--primary" href={`mailto:${profile.email}`}>
+              <FaEnvelope aria-hidden="true" />
+              <span>Escribime</span>
+            </a>
+            <a
+              className="btn btn--outline"
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <FaLinkedin aria-hidden="true" />
+              <span>LinkedIn</span>
+            </a>
+            <a className="btn btn--ghost" href="#proyectos" onClick={(e) => scrollTo(e, "#proyectos")}>
+              Ver proyectos
+            </a>
+          </div>
+
+          <p className="hero__location">
+            <FaMapMarkerAlt aria-hidden="true" />
+            <span>{profile.location}</span>
+          </p>
         </div>
 
-        <p className="hero__location">
-          <FaMapMarkerAlt aria-hidden="true" />
-          <span>{profile.location}</span>
-        </p>
+        <div className="hero__photo-wrap">
+          <div className="hero__photo-ring">
+            <img
+              src={fotoPerfil}
+              alt="Foto de Claudia Ureña"
+              className="hero__photo"
+              width="360"
+              height="360"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </div>
+          <div className="hero__photo-badge">
+            <span className="hero__photo-badge-dot" aria-hidden="true" />
+            Disponible para proyectos
+          </div>
+        </div>
       </div>
 
       <a
