@@ -21,10 +21,6 @@ export default function Hero() {
 
       <div className="container hero__inner">
         <div className="hero__content">
-          <p className="hero__eyebrow">
-            <span className="eyebrow-line" />
-            Hola, soy
-          </p>
           <h1 className="hero__title">
             Claudia <span className="accent">Ureña</span>
           </h1>
