@@ -766,7 +766,7 @@
   line-height: 1.75;
 }
 .project-card__bullets li::before {
-  content: "â–¹";
+  content: "-";
   position: absolute;
   left: 0;
   top: 0;
@@ -1268,7 +1268,7 @@ section[id] {
   line-height: 1.7;
 }
 .contact-note__list li::before {
-  content: "â–¹";
+  content: "-";
   position: absolute;
   left: 0;
   top: 0;
