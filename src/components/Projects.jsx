@@ -60,8 +60,8 @@ export default function Projects() {
                           sx={{
                             "& .MuiStepLabel-label": { color: "#d8d2f2", fontFamily: "Inter, sans-serif", fontWeight: 500 },
                             "& .MuiStepLabel-label.Mui-completed": { color: "#efeaff" },
-                            "& .MuiStepIcon-root": { color: "rgba(154,140,255,0.35)" },
-                            "& .MuiStepIcon-root.Mui-completed": { color: "#9a8cff" },
+                            "& .MuiStepIcon-root": { color: "rgba(155,140,255,0.35)" },
+                            "& .MuiStepIcon-root.Mui-completed": { color: "#9b8cff" },
                             "& .MuiStepIcon-text": { fill: "#120f26", fontWeight: 700 },
                           }}
                         >

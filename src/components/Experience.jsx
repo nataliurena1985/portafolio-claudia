@@ -63,18 +63,18 @@ export default function Experience() {
                 </TimelineOppositeContent>
 
                 <TimelineSeparator>
-                  <TimelineConnector sx={{ bgcolor: "rgba(154,140,255,0.28)" }} />
+                  <TimelineConnector sx={{ bgcolor: "rgba(155,140,255,0.28)" }} />
                   <TimelineDot
                     color="primary"
                     sx={{
-                      boxShadow: "0 0 0 6px rgba(154,140,255,0.12), 0 0 18px rgba(154,140,255,0.55)",
+                      boxShadow: "0 0 0 6px rgba(155,140,255,0.12), 0 0 18px rgba(155,140,255,0.55)",
                       p: 1.2,
                       animation: "pulseDot 2.4s ease-in-out infinite",
                     }}
                   >
                     <FaBriefcase size={14} />
                   </TimelineDot>
-                  <TimelineConnector sx={{ bgcolor: idx === profile.experience.length - 1 ? "transparent" : "rgba(154,140,255,0.28)" }} />
+                  <TimelineConnector sx={{ bgcolor: idx === profile.experience.length - 1 ? "transparent" : "rgba(155,140,255,0.28)" }} />
                 </TimelineSeparator>
 
                 <TimelineContent sx={{ py: "12px", px: { xs: 1, md: 2 } }}>

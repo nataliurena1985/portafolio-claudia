@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaChevronDown } from "react-icons/fa";
+import { FaDownload, FaEnvelope, FaMapMarkerAlt, FaChevronDown } from "react-icons/fa";
 import { profile } from "../data/profile";
 import fotoPerfil from "../assets/foto-curriculum.png";
 import { revealProps } from "./revealProps";
@@ -32,21 +32,21 @@ export default function Hero() {
           <p className="hero__summary">{profile.summary}</p>
 
           <div className="hero__actions">
-            <a className="btn btn--primary" href={`mailto:${profile.email}`}>
-              <FaEnvelope aria-hidden="true" />
-              <span>Escribime</span>
+            <a
+              className="btn btn--primary"
+              href="/CV_Claudia_Urena.pdf"
+              download="CV_Claudia_Urena.pdf"
+            >
+              <FaDownload aria-hidden="true" />
+              <span>Descargar CV</span>
             </a>
             <a
               className="btn btn--outline"
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer"
+              href="#contacto"
+              onClick={(e) => scrollTo(e, "#contacto")}
             >
-              <FaLinkedin aria-hidden="true" />
-              <span>LinkedIn</span>
-            </a>
-            <a className="btn btn--ghost" href="#proyectos" onClick={(e) => scrollTo(e, "#proyectos")}>
-              Ver proyectos
+              <FaEnvelope aria-hidden="true" />
+              <span>Contactarme</span>
             </a>
           </div>
 

@@ -32,7 +32,7 @@ Incluye presentación, habilidades, experiencia laboral, 5 proyectos personales 
 
 ### Componentes de MUI utilizados y su función
 
-- `ThemeProvider` + `createTheme` (`src/theme.js`): tema oscuro centralizado, paleta violeta `#9a8cff` (primary) + menta `#5ee6c5` (secondary/success), tipografía Inter y estilos base de `MuiButton`, `MuiPaper` y `MuiAlert`.
+- `ThemeProvider` + `createTheme` (`src/theme.js`): tema oscuro centralizado, paleta violeta `#9b8cff` (primary) + lila `#c4b5fd` (secondary/success) sobre azul noche `#0a1024`, tipografía Inter y estilos base de `MuiButton`, `MuiPaper` y `MuiAlert`.
 - `CssBaseline`: normaliza estilos base del navegador acordes al tema oscuro.
 - `Timeline`, `TimelineItem`, `TimelineOppositeContent`, `TimelineSeparator`, `TimelineConnector`, `TimelineDot`, `TimelineContent` (`@mui/lab`): línea de tiempo **vertical alternada** de la experiencia laboral, con puntos `primary` pulsantes (`pulseDot`) y fechas a ambos lados.
 - `Skeleton`: placeholders de carga en Experiencia mientras se inicializa la sección (500 ms).
@@ -46,7 +46,7 @@ Incluye presentación, habilidades, experiencia laboral, 5 proyectos personales 
 - `RadarChart`: gráfico de ejes radiales con los 6 ejes de habilidades.
 - `PolarGrid` y `PolarAngleAxis`: grilla y etiquetas de cada skill.
 - `PolarRadiusAxis`: escala 0–100 del nivel.
-- `Radar`: área rellena en violeta con borde menta.
+- `Radar`: área rellena en violeta con borde lila.
 - `Tooltip`: detalle al pasar el cursor sobre cada eje.
 
 ---
@@ -60,7 +60,7 @@ Punto de entrada de la app. Envuelve todo con `ThemeProvider` + `CssBaseline`, m
 Barra fija con logo «CU», enlaces a las 7 secciones (`#inicio`, `#sobre-mi`, `#habilidades`, `#experiencia`, `#proyectos`, `#educacion`, `#contacto`) con scroll suave, iconos de **LinkedIn** y **Gmail/Email**, menú hamburguesa para mobile (`useState`) y cambio de estilo al hacer scroll (`useEffect` + listener con cleanup).
 
 ### `src/components/Hero.jsx`
-Presentación con nombre, rol fijo (`profile.role`), resumen, CTAs, orbes/grid de fondo y la **foto de perfil** (`src/assets/foto-curriculum.png`) dentro de un anillo degradado con badge de disponibilidad. El rol se dejó estático a pedido (sin efecto de tipeo).
+Presentación con nombre, rol fijo (`profile.role`), resumen, botones **Descargar CV** (`/CV_Claudia_Urena.pdf`) y **Contactarme** (scroll al formulario), orbes/grid de fondo y la **foto de perfil** (`src/assets/foto-curriculum.png`) dentro de un anillo degradado con badge de disponibilidad. El rol se dejó estático a pedido (sin efecto de tipeo).
 
 ### `src/components/About.jsx`
 Sección «Sobre mí» con los párrafos del CV y 3 tarjetas de highlights: *Data & Cloud*, *Análisis & BI* y *Base sólida*.
@@ -97,7 +97,7 @@ Props compartidas de `framer-motion` (`initial`, `whileInView`, `viewport`, `tra
 Fuente única de contenido del CV: nombre, rol, resumen, email, LinkedIn, about, skills, experiencia, los 5 proyectos (con `description`, `bullets`, `tags`, `metrics` y `pipeline`), educación, certificaciones e idiomas.
 
 ### `src/App.css` / `src/index.css` / `src/theme.js` / `index.html`
-Estilos globales y por sección, variables de color (violeta + menta), responsive, tipografías y tema MUI.
+Estilos globales y por sección, variables de color (azul noche + violeta/lila), separación sutil entre secciones, jerarquía tipográfica responsive y tema MUI.
 
 ### `api/contact.js` (serverless de Vercel)
 Recibe `POST /api/contact`, valida los datos en el servidor (email, campos obligatorios, tipos, longitudes), detecta si la key configurada es publishable/anon y rechaza enviarla, e inserta en `public.contactos` usando `SUPABASE_URL` + `SUPABASE_SERVICE_KEY`. **La service key nunca se expone al frontend.** Devuelve campos de diagnóstico (`detail`, `keyKind`, `missing`) para facilitar la configuración.
@@ -127,6 +127,7 @@ SQL para crear la tabla `public.contactos` en Supabase (columnas del formulario 
 api/
   contact.js                 # API serverless (Vercel) para guardar contactos en Supabase
 public/
+  CV_Claudia_Urena.pdf    # CV descargable desde el hero
   favicon.svg
 src/
   assets/
@@ -148,7 +149,7 @@ src/
   App.css                    # Estilos de secciones, hero y tarjetas
   index.css                  # Variables de color y tipografía base
   main.jsx                   # Arranque de React
-  theme.js                   # Tema MUI oscuro (Inter / violeta + menta)
+  theme.js                   # Tema MUI oscuro (Inter / violeta + lila)
 index.html                   # Fuentes Google Fonts + metadatos
 supabase/
   contactos.sql              # SQL para crear la tabla de contactos
@@ -213,7 +214,7 @@ npx vercel dev
 
 1. **Estructura y contenido**: portfolio armado desde cero en componentes por sección, con todo el contenido del CV centralizado en `src/data/profile.js`.
 2. **Navegación y redes**: navbar fija con enlaces a todas las secciones, scroll suave, menú mobile e íconos de LinkedIn y Gmail (`react-icons`).
-3. **Identidad visual**: tema oscuro con paleta violeta + menta, diseño responsive y tipografía Inter + JetBrains Mono.
+3. **Identidad visual**: fondo azul noche (`#0a1024`), paleta violeta / lila / blanco, degradados violetas sutiles, mejor separación entre secciones, diseño responsive y jerarquía tipográfica clara en **Inter** (JetBrains Mono 500 para etiquetas/skills): nombre 64 px, rol 26 px, títulos de sección 36 px, subtítulos 22 px, descriptivo 17 px, navbar y botones 15 px, etiquetas 14 px (adaptados en tablets y celulares). Botones del hero: **Descargar CV** y **Contactarme**.
 4. **Foto de perfil**: integrada en el hero (`src/assets/foto-curriculum.png`) y mostrada también en este README.
 5. **Formulario + backend**: 8 campos con validación, feedback `Alert` + `Snackbar`, API `/api/contact` en Vercel e inserción segura en Supabase (`contactos`).
 6. **MUI**: `Timeline` alternado con puntos animados, `Skeleton` de carga, `Stepper` del pipeline ETL, `Alert` y `Snackbar`.

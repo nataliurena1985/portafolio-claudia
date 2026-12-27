@@ -138,7 +138,7 @@ export default function Contact() {
                   mt: 2.25,
                   borderRadius: 2,
                   alignItems: "flex-start",
-                  backgroundColor: status === "success" ? "rgba(94,230,197,0.08)" : "rgba(255,107,107,0.08)",
+                  backgroundColor: status === "success" ? "rgba(196,181,253,0.08)" : "rgba(255,107,107,0.08)",
                 }}
               >
                 {feedback}

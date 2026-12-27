@@ -3,11 +3,11 @@ import { createTheme } from "@mui/material/styles";
 export const theme = createTheme({
   palette: {
     mode: "dark",
-    primary: { main: "#9a8cff" },
-    secondary: { main: "#5ee6c5" },
-    background: { default: "#0c0a18", paper: "#191735" },
-    success: { main: "#5ee6c5" },
-    text: { primary: "#f7f6ff", secondary: "#cbc7e6" },
+    primary: { main: "#9b8cff" },
+    secondary: { main: "#c4b5fd" },
+    background: { default: "#0a1024", paper: "#141e3d" },
+    success: { main: "#c4b5fd" },
+    text: { primary: "#f7f8ff", secondary: "#ccd3ea" },
   },
   shape: { borderRadius: 12 },
   typography: {
@@ -22,7 +22,7 @@ export const theme = createTheme({
     subtitle2: { fontFamily: '"Inter", sans-serif', fontWeight: 600 },
     body1: { fontFamily: '"Inter", sans-serif', fontWeight: 400 },
     body2: { fontFamily: '"Inter", sans-serif', fontWeight: 400 },
-    button: { textTransform: "none", fontWeight: 700, fontFamily: '"Inter", sans-serif' },
+    button: { textTransform: "none", fontWeight: 600, fontFamily: '"Inter", sans-serif' },
   },
   components: {
     MuiButton: { styleOverrides: { root: { borderRadius: 12, paddingInline: 20, paddingBlock: 10 } } },

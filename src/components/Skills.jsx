@@ -65,7 +65,7 @@ export default function Skills() {
           <div className="skills__radar-chart">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart data={radarData} outerRadius="72%">
-                <PolarGrid stroke="rgba(170, 160, 255, 0.22)" />
+                <PolarGrid stroke="rgba(167, 139, 250, 0.2)" />
                 <PolarAngleAxis
                   dataKey="skill"
                   tick={{ fill: "#d8d2f2", fontSize: 13, fontWeight: 600, fontFamily: "Inter, sans-serif" }}
@@ -79,21 +79,21 @@ export default function Skills() {
                 />
                 <Tooltip
                   contentStyle={{
-                    background: "#1a1740",
-                    border: "1px solid rgba(154, 140, 255, 0.35)",
+                    background: "#141e3d",
+                    border: "1px solid rgba(155, 140, 255, 0.35)",
                     borderRadius: 12,
                     color: "#f8f7ff",
                     fontFamily: "Inter, sans-serif",
                   }}
                   labelStyle={{ color: "#c2b7ff", fontWeight: 700 }}
-                  itemStyle={{ color: "#5ee6c5" }}
+                  itemStyle={{ color: "#c4b5fd" }}
                 />
                 <Radar
                   name="Nivel"
                   dataKey="value"
-                  stroke="#5ee6c5"
+                  stroke="#c4b5fd"
                   strokeWidth={2.5}
-                  fill="#9a8cff"
+                  fill="#9b8cff"
                   fillOpacity={0.35}
                 />
               </RadarChart>
