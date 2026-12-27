@@ -1,11 +1,8 @@
 import { motion } from "framer-motion";
-import TypewriterPkg from "react-simple-typewriter";
 import { FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaChevronDown } from "react-icons/fa";
 import { profile } from "../data/profile";
 import fotoPerfil from "../assets/foto-curriculum.png";
 import { revealProps } from "./revealProps";
-
-const Typewriter = TypewriterPkg.Typewriter ?? TypewriterPkg.default ?? TypewriterPkg;
 
 export default function Hero() {
   const scrollTo = (e, href) => {
@@ -31,17 +28,7 @@ export default function Hero() {
           <h1 className="hero__title">
             Claudia <span className="accent">Ureña</span>
           </h1>
-          <p className="hero__role">
-            <Typewriter
-              words={["Data Engineer", "Python Developer", "SQL Analyst"]}
-              loop={0}
-              cursor
-              cursorStyle="|"
-              typeSpeed={70}
-              deleteSpeed={45}
-              delaySpeed={1400}
-            />
-          </p>
+          <p className="hero__role">{profile.role}</p>
           <p className="hero__summary">{profile.summary}</p>
 
           <div className="hero__actions">
