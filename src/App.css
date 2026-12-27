@@ -122,7 +122,7 @@
     align-items: stretch;
     gap: 18px;
     padding: 20px;
-    background: linear-gradient(180deg, #1e1a42 0%, #171431 100%);
+    background: linear-gradient(180deg, #141e3d 0%, #0e1733 100%);
     border: 1px solid rgba(155, 140, 255, 0.2);
     border-radius: 16px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);

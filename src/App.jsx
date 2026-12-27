@@ -27,7 +27,7 @@ function App() {
       {loading ? (
         <div className="app-loader" role="status" aria-live="polite" aria-label="Cargando portfolio">
           <div className="app-loader__inner">
-            <ClipLoader color="#9a8cff" size={56} speedMultiplier={0.9} />
+            <ClipLoader color="#9b8cff" size={56} speedMultiplier={0.9} />
             <p className="app-loader__text">Cargando portfolio...</p>
           </div>
         </div>

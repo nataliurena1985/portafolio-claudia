@@ -21,7 +21,7 @@ Incluye presentación, habilidades, experiencia laboral, 5 proyectos personales 
 | **Vite 8** | Servidor de desarrollo y generación del build de producción (ES Modules). |
 | **CSS personalizado** | Tema oscuro, layout responsive, gradientes, orbes del hero, tarjetas y animaciones propias (`pulseDot`). |
 | **MUI (`@mui/material`, `@mui/lab`, `@emotion/react`, `@emotion/styled`)** | Componentes puntuales de UI y sistema de tema oscuro (ver detalle más abajo). |
-| **react-icons** | Iconos vectoriales: LinkedIn, Email/Gmail, ubicación, carpetas, maletín, botones del menú, etc. (`FaLinkedin`, `FaEnvelope`, `FaFolderOpen`, `FaBars`, `FaTimes`, ...). |
+| **react-icons** | Iconos vectoriales: LinkedIn, Email/Gmail, ubicación (Google Maps), descarga de CV, GitHub, código, enlace externo, carpetas, maletín y menú mobile (`FaLinkedin`, `FaEnvelope`, `FaMapMarkerAlt`, `FaDownload`, `FaGithub`, `FaCode`, `FaExternalLinkAlt`, `FaFolderOpen`, `FaBars`, `FaTimes`, ...). |
 | **framer-motion** | Animaciones `fade-in-up` al hacer scroll en **todas** las secciones y el footer, usando `whileInView` con `viewport: { once: true }`. |
 | **react-countup** | Contador animado de las métricas del proyecto ETL: `2,285,582 filas · 21 checks OK · 5 tablas · 4 canales · 4 continentes`. |
 | **recharts** | Gráfico **RADAR** de competencias técnicas (Python 90, SQL 85, ETL 88, Azure 70, Power BI 80, Spark 65) con colores del tema oscuro. |
@@ -51,16 +51,37 @@ Incluye presentación, habilidades, experiencia laboral, 5 proyectos personales 
 
 ---
 
+## Identidad visual, paleta y jerarquía tipográfica
+
+- **Fondo azul noche**: `#0a1024` (secciones alternas `#0f1833`, superficies `#141e3d` / `#1b2850`).
+- **Paleta**: violeta `#9b8cff`, lila `#c4b5fd`, azul acero `#6c84dc` y blanco `#f7f8ff`; texto secundario `#ccd3ea`. Se descartaron los colores muy brillantes (menta, coral) y los glows excesivos para lograr una estética tecnológica, elegante y ejecutiva.
+- **Degradados sutiles**: orbes y fondo radiales de baja opacidad, divisor degradado entre secciones (`1px`) y `120px` de padding vertical (adaptado a `88px` en tablets y `72px` en celulares).
+- **Tipografía Inter** (JetBrains Mono 500 para tags/skills), con escala responsive:
+
+| Elemento | Escritorio | Tablet (≤900 px) | Mobile (≤600 px) |
+| --- | --- | --- | --- |
+| Nombre principal (`h1`, 700) | 64 px | ≤52 px | 36–44 px |
+| Rol profesional | 26 px (600) | 18–22 px | 18 px |
+| Títulos de sección (`h2`, 700) | 36 px | 32 px | 28 px |
+| Subtítulos (`h3`/`h4`, 600) | 22 px | 20 px | 18 px |
+| Texto descriptivo | 17 px | 17 px | 16 px |
+| Navbar y botones | 15 px | 15 px | 15 px |
+| Etiquetas y tecnologías | 14 px | 14 px | 14 px |
+
+- **Animaciones suaves**: `fade-in-up` con `framer-motion` (`whileInView`, `once: true`, duración `0.65 s`) y transiciones CSS de `260 ms`; sin efectos de tipeo ni brillos que distraigan.
+
+---
+
 ## Componentes del proyecto (archivo por archivo)
 
 ### `src/App.jsx`
-Punto de entrada de la app. Envuelve todo con `ThemeProvider` + `CssBaseline`, muestra el loader `ClipLoader` con `useState`/`useEffect` (700 ms) y luego renderiza el layout: `Navbar`, `main` con todas las secciones y `Footer`.
+Punto de entrada de la app. Envuelve todo con `ThemeProvider` + `CssBaseline`, muestra el loader `ClipLoader` (color violeta `#9b8cff`) con `useState`/`useEffect` (700 ms) y luego renderiza el layout: `Navbar`, `main` con todas las secciones y `Footer`.
 
 ### `src/components/Navbar.jsx`
 Barra fija con logo «CU», enlaces a las 7 secciones (`#inicio`, `#sobre-mi`, `#habilidades`, `#experiencia`, `#proyectos`, `#educacion`, `#contacto`) con scroll suave, iconos de **LinkedIn** y **Gmail/Email**, menú hamburguesa para mobile (`useState`) y cambio de estilo al hacer scroll (`useEffect` + listener con cleanup).
 
 ### `src/components/Hero.jsx`
-Presentación con nombre, rol fijo (`profile.role`), resumen, botones **Descargar CV** (`/CV_Claudia_Urena.pdf`) y **Contactarme** (scroll al formulario), orbes/grid de fondo y la **foto de perfil** (`src/assets/foto-curriculum.png`) dentro de un anillo degradado con badge de disponibilidad. El rol se dejó estático a pedido (sin efecto de tipeo).
+Presentación que arranca directamente con el nombre **Claudia Ureña** (sin saludo «Hola, soy»), rol fijo (`profile.role`), resumen, botones **Descargar CV** (`/CV_Claudia_Urena.pdf`) y **Contactarme** (scroll al formulario), pill de ubicación **Buenos Aires, Argentina** clickeable a Google Maps (`profile.maps`), orbes/grid de fondo sutiles y la **foto de perfil** (`src/assets/foto-curriculum.png`) dentro de un anillo degradado con badge de disponibilidad. El rol se dejó estático a pedido (sin efecto de tipeo).
 
 ### `src/components/About.jsx`
 Sección «Sobre mí» con los párrafos del CV y 3 tarjetas de highlights: *Data & Cloud*, *Análisis & BI* y *Base sólida*.
@@ -85,7 +106,7 @@ Al final de la sección está el bloque **Proyectos en GitHub**: una tarjeta cli
 Educación formal, certificaciones e idiomas del CV en dos columnas con íconos.
 
 ### `src/components/Contact.jsx`
-Formulario de 8 campos (nombre, email, empresa, tipo de consulta, stack, disponibilidad, presupuesto y mensaje con contador de 500 caracteres), validación HTML, estados `idle / loading / success / error`, `Alert` inline, `Snackbar` flotante y envío `POST /api/contact`. A la derecha, tarjetas de email, LinkedIn, ubicación y «¿Qué puedo aportar?».
+Formulario de 8 campos (nombre, email, empresa, tipo de consulta, stack, disponibilidad, presupuesto y mensaje con contador de 500 caracteres), validación HTML, estados `idle / loading / success / error`, `Alert` inline, `Snackbar` flotante y envío `POST /api/contact`. A la derecha, tarjetas de email, LinkedIn, **ubicación clickeable a Google Maps** (`profile.maps`) y «¿Qué puedo aportar?».
 
 ### `src/components/Footer.jsx`
 Pie con marca «CU», nombre, año automático, créditos y enlaces a LinkedIn y email.
@@ -128,7 +149,8 @@ api/
   contact.js                 # API serverless (Vercel) para guardar contactos en Supabase
 public/
   CV_Claudia_Urena.pdf    # CV descargable desde el hero
-  favicon.svg
+  favicon.svg             # Icono de la pestaña
+  icons.svg
 src/
   assets/
     foto-curriculum.png      # Foto de perfil usada en el hero y en el README
@@ -222,3 +244,5 @@ npx vercel dev
 8. **Proyectos exactos**: los 5 proyectos personales del CV con el texto completo y bullets con guion simple `-`; se quitó la tabla `DataGrid` de filtrado/ordenamiento para mostrar directamente las tarjetas.
 9. **Visualización y animaciones**: `framer-motion` (fade-in-up al hacer scroll), `react-countup` (métricas del proyecto ETL), `recharts` (RADAR de skills) y `react-github-calendar` (contribuciones en modo dark). El efecto de tipeo del hero se descartó y el rol quedó como texto fijo.
 10. **Deploy y documentación**: publicación en Vercel desde GitHub, esta documentación completa y verificación de build y render sin errores de consola.
+11. **Ubicación y CV**: enlace a Google Maps de *Buenos Aires, Argentina* en el hero y en Contacto (`profile.maps`); CV real en `public/CV_Claudia_Urena.pdf` descargable desde el botón **Descargar CV**.
+12. **GitHub y ajustes finales**: sección «Proyectos en GitHub» con tarjeta al repo `nataliurena1985/sales-data-engineering` (*Sales Data Engineering*, Python · Data Engineering) + mapa de contribuciones; se quitó el saludo «Hola, soy» del inicio del hero para un arranque más limpio; título y metadatos de `index.html` con codificación UTF-8 correcta (`Claudia Ureña`).
