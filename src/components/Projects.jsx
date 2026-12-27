@@ -3,7 +3,7 @@ import CountUpPkg from "react-countup";
 import { GitHubCalendar } from "react-github-calendar";
 import "react-github-calendar/tooltips.css";
 import { Box, Step, StepLabel, Stepper, Typography } from "@mui/material";
-import { FaFolderOpen } from "react-icons/fa";
+import { FaFolderOpen, FaGithub, FaCode, FaExternalLinkAlt } from "react-icons/fa";
 import { profile } from "../data/profile";
 import { revealProps } from "./revealProps";
 
@@ -85,8 +85,31 @@ export default function Projects() {
         </div>
 
         <div className="github-card card">
-          <h3 className="github-card__title">Contribuciones en GitHub</h3>
-          <p className="github-card__subtitle">@nataliurena1985 · actividad pública</p>
+          <h3 className="github-card__title">Proyectos en GitHub</h3>
+          <p className="github-card__subtitle">@nataliurena1985 · repositorios y actividad pública</p>
+
+          <a
+            className="github-repo"
+            href="https://github.com/nataliurena1985/sales-data-engineering"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span className="github-repo__icon">
+              <FaGithub aria-hidden="true" />
+            </span>
+            <span className="github-repo__body">
+              <span className="github-repo__name">Sales Data Engineering</span>
+              <span className="github-repo__desc">
+                nataliurena1985/sales-data-engineering
+              </span>
+              <span className="github-repo__meta">
+                <FaCode aria-hidden="true" /> Python · Data Engineering
+              </span>
+            </span>
+            <FaExternalLinkAlt className="github-repo__arrow" aria-hidden="true" />
+          </a>
+
+          <p className="github-card__calendar-label">Contribuciones</p>
           <div className="github-card__calendar">
             <GitHubCalendar username="nataliurena1985" colorScheme="dark" blockSize={11} blockMargin={4} fontSize={12} />
           </div>

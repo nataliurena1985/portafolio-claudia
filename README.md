@@ -79,7 +79,7 @@ Las **5 tarjetas de proyectos personales** con el texto completo del CV (título
 4. *Programación Médica y Atención al Paciente | Business Intelligence – Power BI*.
 5. *LoWiCon – Proyecto Final UTN | Sistema de Monitoreo Edilicio*.
 
-Al final de la sección se muestra el **mapa de contribuciones de GitHub** (`GitHubCalendar`) de `@nataliurena1985` en modo dark. No hay tabla de filtrado/ordenamiento: se priorizó mostrar el detalle completo de cada proyecto.
+Al final de la sección está el bloque **Proyectos en GitHub**: una tarjeta clickeable al repositorio [sales-data-engineering](https://github.com/nataliurena1985/sales-data-engineering) (*Sales Data Engineering*, Python · Data Engineering) y, debajo, el **mapa de contribuciones** (`GitHubCalendar`) de `@nataliurena1985` en modo dark. No hay tabla de filtrado/ordenamiento: se priorizó mostrar el detalle completo de cada proyecto.
 
 ### `src/components/Education.jsx`
 Educación formal, certificaciones e idiomas del CV en dos columnas con íconos.
