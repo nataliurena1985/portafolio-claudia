@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import Timeline from "@mui/lab/Timeline";
 import TimelineItem from "@mui/lab/TimelineItem";
 import TimelineSeparator from "@mui/lab/TimelineSeparator";
@@ -9,6 +10,7 @@ import TimelineDot from "@mui/lab/TimelineDot";
 import { Box, Skeleton, Typography } from "@mui/material";
 import { FaBriefcase, FaMapMarkerAlt, FaCalendarAlt } from "react-icons/fa";
 import { profile } from "../data/profile";
+import { revealProps } from "./revealProps";
 
 export default function Experience() {
   const [loading, setLoading] = useState(true);
@@ -19,7 +21,7 @@ export default function Experience() {
   }, []);
 
   return (
-    <section className="section" id="experiencia">
+    <motion.section {...revealProps} className="section" id="experiencia">
       <div className="container">
         <p className="section__eyebrow">Trayectoria</p>
         <h2 className="section__title">Experiencia profesional</h2>
@@ -103,6 +105,6 @@ export default function Experience() {
           </Timeline>
         )}
       </div>
-    </section>
+    </motion.section>
   );
 }

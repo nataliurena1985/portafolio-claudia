@@ -106,6 +106,13 @@ export const profile = {
       tags: ["Azure Data Factory", "SQL Server", "ADLS", "Parquet", "Azure Databricks", "SQL", "CSV", "KPI", "ETL"],
       year: 2024,
       type: "Data",
+      metrics: [
+        { value: 2285582, label: "filas", separator: "," },
+        { value: 21, label: "checks OK" },
+        { value: 5, label: "tablas" },
+        { value: 4, label: "canales" },
+        { value: 4, label: "continentes" },
+      ],
       pipeline: ["Extract", "Transform", "Validate", "Load", "Dashboard"],
     },
     {

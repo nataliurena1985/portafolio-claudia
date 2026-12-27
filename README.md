@@ -19,16 +19,22 @@ Incluye secciones de presentación, habilidades, experiencia, proyectos, educaci
 - **MUI (Material UI)** (`@mui/material`, `@mui/lab`, `@emotion/react`, `@emotion/styled`): componentes puntuales para mejorar la UI (`Timeline`, `Stepper`, `Skeleton`, `Alert` + `Snackbar`).
 - **react-spinners**: loader de carga inicial (`ClipLoader`, importado como export nombrado desde `react-spinners`).
 - **react-icons**: iconos (LinkedIn, Email/Gmail, ubicación, etc.).
+- **framer-motion**: animaciones `fade-in-up` al hacer scroll (`whileInView`) en todas las secciones.
+- **react-countup**: métricas animadas del proyecto (`2,285,582 filas · 21 checks OK · 5 tablas · 4 canales · 4 continentes`).
+- **recharts**: gráfico RADAR de skills técnicas (Python 90, SQL 85, ETL 88, Azure 70, Power BI 80, Spark 65) con colores del tema oscuro.
+- **react-simple-typewriter**: efecto de tipeo en el hero (`Data Engineer`, `Python Developer`, `SQL Analyst`).
+- **react-github-calendar**: mapa de contribuciones de GitHub (`@nataliurena1985`) en modo dark, en la sección Proyectos.
 - **Tipografía**: **Inter** (títulos 700, subtítulos 600, body 400) y **JetBrains Mono 500** para skills/tags (cargadas en `index.html`).
 - **Supabase** (`@supabase/supabase-js`) + API Vercel: guardado de solicitudes del formulario en la tabla `contactos`.
 
 ## Funcionalidades implementadas
 
 - Navbar fija con navegación por secciones (scroll suave) y menú mobile.
-- Hero con foto de perfil (`src/assets/foto-curriculum.png`) y CTAs de contacto.
+- Hero con foto de perfil (`src/assets/foto-curriculum.png`), efecto de tipeo con roles y CTAs de contacto; todas las secciones aparecen con animación `fade-in-up` al hacer scroll (`framer-motion`).
 - Secciones: Sobre mí, Habilidades, Experiencia, Proyectos, Educación y Contacto.
+- **Habilidades**: tarjetas del stack + gráfico RADAR (`recharts`) de competencias técnicas.
 - **Experiencia**: `@mui/lab` `Timeline` vertical alternado con puntos animados (color primary) y `Skeleton` durante la carga.
-- **Proyectos**: tarjetas con el detalle completo de cada proyecto; en **Segmentación de Clientes – Wide World Importers**, `Stepper` con el pipeline `Extract → Transform → Validate → Load → Dashboard`.
+- **Proyectos**: tarjetas con el detalle completo de cada proyecto; en **Segmentación de Clientes – Wide World Importers**, métricas animadas (`react-countup`) y `Stepper` con el pipeline `Extract → Transform → Validate → Load → Dashboard`; al final, mapa de contribuciones de GitHub (`react-github-calendar`).
 - Formulario de contacto con validación, estados de carga/éxito/error, feedback con `Alert` + `Snackbar` y guardado en Supabase.
 - Loader inicial con `react-spinners` (`ClipLoader`).
 - Diseño responsive y paleta violeta + menta.
@@ -63,6 +69,7 @@ src/
     Education.jsx
     Contact.jsx
     Footer.jsx
+    revealProps.js            # Props compartidas de animación whileInView
   data/
     profile.js               # Datos del portfolio (perfil, experiencia, proyectos, etc.)
   App.jsx                    # ThemeProvider + CssBaseline + loader (useState/useEffect)
@@ -139,3 +146,4 @@ npx vercel dev
 - Integración de `react-spinners` para loader inicial (export nombrado para compatibilidad con Vite).
 - Tipografía Inter + JetBrains Mono.
 - Uso de hooks `useState` y `useEffect` en la UI.
+- Animaciones de scroll (`framer-motion`), métricas animadas (`react-countup`), gráfico RADAR (`recharts`), tipeo en el hero (`react-simple-typewriter`) y calendario de contribuciones (`react-github-calendar`).

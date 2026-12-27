@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { Alert, Snackbar } from "@mui/material";
+import { revealProps } from "./revealProps";
 import { FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaPaperPlane } from "react-icons/fa";
 import { profile } from "../data/profile";
 
@@ -65,7 +67,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="section section--alt" id="contacto">
+    <motion.section {...revealProps} className="section section--alt" id="contacto">
       <div className="container contact">
         <p className="section__eyebrow">Hablemos</p>
         <h2 className="section__title">Contacto</h2>
@@ -210,6 +212,6 @@ export default function Contact() {
           </Alert>
         </Snackbar>
       </div>
-    </section>
+    </motion.section>
   );
 }

@@ -541,6 +541,38 @@
     grid-template-columns: 1fr;
   }
 }
+.skills__radar {
+  margin-top: 28px;
+  padding: 28px 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 20px;
+}
+.skills__radar-head h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f8f7ff;
+  margin-bottom: 8px;
+}
+.skills__radar-head p {
+  color: #bdb6de;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+.skills__radar-chart {
+  width: 100%;
+  height: 340px;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .skills__radar {
+    grid-template-columns: 1fr;
+  }
+  .skills__radar-chart {
+    height: 300px;
+  }
+}
 
 /* ===========================
    EXPERIENCE (Timeline)
@@ -779,6 +811,62 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: auto;
+}
+
+.project-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.project-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(154, 140, 255, 0.1);
+  border: 1px solid rgba(154, 140, 255, 0.22);
+  min-width: 108px;
+}
+.project-metric strong {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: #5ee6c5;
+}
+.project-metric span {
+  font-size: 0.76rem;
+  color: #c7c0e6;
+}
+.github-card {
+  margin-top: 28px;
+  padding: 28px 30px;
+  overflow-x: auto;
+}
+.github-card__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f8f7ff;
+  margin-bottom: 4px;
+}
+.github-card__subtitle {
+  font-size: 0.88rem;
+  color: #bdb6de;
+  margin-bottom: 20px;
+}
+.github-card__calendar {
+  min-width: 0;
+  color: #d8d2f2;
+}
+.github-card__calendar a {
+  color: #b8aaff;
+}
+.github-card__calendar text {
+  fill: #bdb6de;
+}
+.github-card__calendar .legend {
+  color: #bdb6de;
 }
 
 @media (max-width: 980px) {

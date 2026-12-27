@@ -1,10 +1,17 @@
+import { motion } from "framer-motion";
+import CountUpPkg from "react-countup";
+import { GitHubCalendar } from "react-github-calendar";
+import "react-github-calendar/tooltips.css";
 import { Box, Step, StepLabel, Stepper, Typography } from "@mui/material";
 import { FaFolderOpen } from "react-icons/fa";
 import { profile } from "../data/profile";
+import { revealProps } from "./revealProps";
+
+const CountUp = CountUpPkg.default ?? CountUpPkg;
 
 export default function Projects() {
   return (
-    <section className="section section--alt" id="proyectos">
+    <motion.section {...revealProps} className="section section--alt" id="proyectos">
       <div className="container">
         <p className="section__eyebrow">Trabajo</p>
         <h2 className="section__title">Proyectos personales</h2>
@@ -26,6 +33,20 @@ export default function Projects() {
                   <li key={i}>{b}</li>
                 ))}
               </ul>
+
+              {p.metrics && (
+                <div className="project-metrics">
+                  {p.metrics.map((m) => (
+                    <div className="project-metric" key={m.label}>
+                      <strong>
+                        <CountUp end={m.value} separator={m.separator || ""} duration={2.2} />
+                        {m.separator ? "" : ""}
+                      </strong>
+                      <span>{m.label}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {p.pipeline && (
                 <Box sx={{ mb: 2.5, mt: 0.5 }}>
@@ -62,7 +83,15 @@ export default function Projects() {
             </article>
           ))}
         </div>
+
+        <div className="github-card card">
+          <h3 className="github-card__title">Contribuciones en GitHub</h3>
+          <p className="github-card__subtitle">@nataliurena1985 · actividad pública</p>
+          <div className="github-card__calendar">
+            <GitHubCalendar username="nataliurena1985" colorScheme="dark" blockSize={11} blockMargin={4} fontSize={12} />
+          </div>
+        </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

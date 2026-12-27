@@ -1,5 +1,7 @@
+import { motion } from "framer-motion";
 import { FaUserGraduate, FaCloud, FaChartLine } from "react-icons/fa";
 import { profile } from "../data/profile";
+import { revealProps } from "./revealProps";
 
 const highlights = [
   {
@@ -21,7 +23,7 @@ const highlights = [
 
 export default function About() {
   return (
-    <section className="section" id="sobre-mi">
+    <motion.section {...revealProps} className="section" id="sobre-mi">
       <div className="container">
         <p className="section__eyebrow">Perfil</p>
         <h2 className="section__title">Sobre mí</h2>
@@ -49,6 +51,6 @@ export default function About() {
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

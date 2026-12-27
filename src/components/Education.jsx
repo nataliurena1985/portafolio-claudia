@@ -1,9 +1,11 @@
+import { motion } from "framer-motion";
 import { FaGraduationCap, FaCertificate, FaLanguage } from "react-icons/fa";
 import { profile } from "../data/profile";
+import { revealProps } from "./revealProps";
 
 export default function Education() {
   return (
-    <section className="section" id="educacion">
+    <motion.section {...revealProps} className="section" id="educacion">
       <div className="container">
         <p className="section__eyebrow">Formación</p>
         <h2 className="section__title">Educación y certificaciones</h2>
@@ -60,6 +62,6 @@ export default function Education() {
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

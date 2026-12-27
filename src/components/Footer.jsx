@@ -1,10 +1,12 @@
+import { motion } from "framer-motion";
 import { FaLinkedin, FaEnvelope, FaHeart } from "react-icons/fa";
 import { profile } from "../data/profile";
+import { revealProps } from "./revealProps";
 
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="footer">
+    <motion.footer {...revealProps} className="footer">
       <div className="container footer__inner">
         <div className="footer__brand">
           <span className="brand-mark brand-mark--sm">CU</span>
@@ -33,6 +35,6 @@ export default function Footer() {
           </a>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }
