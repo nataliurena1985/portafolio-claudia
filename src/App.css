@@ -333,10 +333,14 @@
   border-radius: 999px;
   width: fit-content;
 }
+.hero__location:hover {
+  color: #f3f0ff;
+  border-color: rgba(155, 140, 255, 0.42);
+  background: rgba(155, 140, 255, 0.1);
+}
 .hero__location svg {
   color: #9b8cff;
   font-size: 1rem;
-
 }
 .hero__scroll {
   position: absolute;

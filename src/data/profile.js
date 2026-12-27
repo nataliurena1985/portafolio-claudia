@@ -2,6 +2,7 @@ export const profile = {
   name: "Claudia Ureña",
   role: "Data Engineer | Python | SQL | Azure | Big Data",
   location: "Buenos Aires, Argentina",
+  maps: "https://www.google.com/maps/search/?api=1&query=Buenos+Aires%2C+Argentina",
   email: "curenaclaros@frba.utn.edu.ar",
   linkedin: "https://www.linkedin.com/in/claudia-ureña",
   linkedinLabel: "linkedin.com/in/claudia-ureña",

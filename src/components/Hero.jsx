@@ -50,10 +50,16 @@ export default function Hero() {
             </a>
           </div>
 
-          <p className="hero__location">
+          <a
+            className="hero__location"
+            href={profile.maps}
+            target="_blank"
+            rel="noreferrer"
+            title="Ver en Google Maps"
+          >
             <FaMapMarkerAlt aria-hidden="true" />
             <span>{profile.location}</span>
-          </p>
+          </a>
         </div>
 
         <div className="hero__photo-wrap">

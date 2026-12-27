@@ -176,13 +176,20 @@ export default function Contact() {
               <FaPaperPlane className="contact-card__arrow" aria-hidden="true" />
             </a>
 
-            <div className="contact-card contact-card--static">
+            <a
+              className="contact-card"
+              href={profile.maps}
+              target="_blank"
+              rel="noreferrer"
+              title="Ver en Google Maps"
+            >
               <span className="contact-card__icon contact-card__icon--loc"><FaMapMarkerAlt /></span>
               <div className="contact-card__body">
                 <span className="contact-card__label">Ubicación</span>
                 <span className="contact-card__value">{profile.location}</span>
               </div>
-            </div>
+              <FaPaperPlane className="contact-card__arrow" aria-hidden="true" />
+            </a>
 
             <div className="contact-note card">
               <p className="contact-note__title">¿Qué puedo aportar?</p>

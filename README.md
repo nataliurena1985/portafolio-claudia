@@ -94,7 +94,7 @@ Pie con marca «CU», nombre, año automático, créditos y enlaces a LinkedIn y
 Props compartidas de `framer-motion` (`initial`, `whileInView`, `viewport`, `transition`) para aplicar el mismo `fade-in-up` a todas las secciones sin repetir código.
 
 ### `src/data/profile.js`
-Fuente única de contenido del CV: nombre, rol, resumen, email, LinkedIn, about, skills, experiencia, los 5 proyectos (con `description`, `bullets`, `tags`, `metrics` y `pipeline`), educación, certificaciones e idiomas.
+Fuente única de contenido del CV: nombre, rol, resumen, email, LinkedIn, enlace a Google Maps de `Buenos Aires, Argentina` (`maps`), about, skills, experiencia, los 5 proyectos (con `description`, `bullets`, `tags`, `metrics` y `pipeline`), educación, certificaciones e idiomas.
 
 ### `src/App.css` / `src/index.css` / `src/theme.js` / `index.html`
 Estilos globales y por sección, variables de color (azul noche + violeta/lila), separación sutil entre secciones, jerarquía tipográfica responsive y tema MUI.
