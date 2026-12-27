@@ -2,62 +2,135 @@
 
 <img src="src/assets/foto-curriculum.png" alt="Foto de Claudia Ureña" width="180" />
 
-Portafolio personal desarrollado con React + Vite para presentar mi perfil como **Data Engineer | Python | SQL | Azure | Big Data**.
+Portafolio personal desarrollado con **React + Vite** para presentar mi perfil como **Data Engineer | Python | SQL | Azure | Big Data**, a partir de la información de mi CV.
 
-Incluye secciones de presentación, habilidades, experiencia, proyectos, educación y un formulario de contacto conectado a Supabase mediante una API serverless en Vercel.
+Incluye presentación, habilidades, experiencia laboral, 5 proyectos personales completos, educación/certificaciones y un formulario de contacto conectado a **Supabase** mediante una API serverless de **Vercel**.
 
 ## Demo / Deploy
 
 - Repositorio: https://github.com/nataliurena1985/portafolio-claudia
-- Producción: https://portafolio-claudia-git-main-nataliurena1985s-projects.vercel.app/
+- Producción (Vercel): https://portafolio-claudia-git-main-nataliurena1985s-projects.vercel.app/
 
-## Tecnologías usadas
+---
 
-- **React 19 + Vite**: base del frontend.
-- **JavaScript (ES Modules)**.
-- **CSS** personalizado (tema oscuro, responsive, animaciones/estilos propios).
-- **MUI (Material UI)** (`@mui/material`, `@mui/lab`, `@emotion/react`, `@emotion/styled`): componentes puntuales para mejorar la UI (`Timeline`, `Stepper`, `Skeleton`, `Alert` + `Snackbar`).
-- **react-spinners**: loader de carga inicial (`ClipLoader`, importado como export nombrado desde `react-spinners`).
-- **react-icons**: iconos (LinkedIn, Email/Gmail, ubicación, etc.).
-- **framer-motion**: animaciones `fade-in-up` al hacer scroll (`whileInView`) en todas las secciones.
-- **react-countup**: métricas animadas del proyecto (`2,285,582 filas · 21 checks OK · 5 tablas · 4 canales · 4 continentes`).
-- **recharts**: gráfico RADAR de skills técnicas (Python 90, SQL 85, ETL 88, Azure 70, Power BI 80, Spark 65) con colores del tema oscuro.
-- **react-github-calendar**: mapa de contribuciones de GitHub (`@nataliurena1985`) en modo dark, en la sección Proyectos.
-- **Tipografía**: **Inter** (títulos 700, subtítulos 600, body 400) y **JetBrains Mono 500** para skills/tags (cargadas en `index.html`).
-- **Supabase** (`@supabase/supabase-js`) + API Vercel: guardado de solicitudes del formulario en la tabla `contactos`.
+## Tecnologías y librerías usadas (y para qué sirve cada una)
 
-## Funcionalidades implementadas
+| Tecnología / librería | Para qué se usa en este proyecto |
+| --- | --- |
+| **React 19** | Base de la interfaz: componentes por sección, estado y efectos. |
+| **Vite 8** | Servidor de desarrollo y generación del build de producción (ES Modules). |
+| **CSS personalizado** | Tema oscuro, layout responsive, gradientes, orbes del hero, tarjetas y animaciones propias (`pulseDot`). |
+| **MUI (`@mui/material`, `@mui/lab`, `@emotion/react`, `@emotion/styled`)** | Componentes puntuales de UI y sistema de tema oscuro (ver detalle más abajo). |
+| **react-icons** | Iconos vectoriales: LinkedIn, Email/Gmail, ubicación, carpetas, maletín, botones del menú, etc. (`FaLinkedin`, `FaEnvelope`, `FaFolderOpen`, `FaBars`, `FaTimes`, ...). |
+| **framer-motion** | Animaciones `fade-in-up` al hacer scroll en **todas** las secciones y el footer, usando `whileInView` con `viewport: { once: true }`. |
+| **react-countup** | Contador animado de las métricas del proyecto ETL: `2,285,582 filas · 21 checks OK · 5 tablas · 4 canales · 4 continentes`. |
+| **recharts** | Gráfico **RADAR** de competencias técnicas (Python 90, SQL 85, ETL 88, Azure 70, Power BI 80, Spark 65) con colores del tema oscuro. |
+| **react-github-calendar** | Mapa de contribuciones de GitHub del usuario `@nataliurena1985` (`colorScheme="dark"`), con tooltips, en la sección Proyectos. |
+| **react-spinners** | Loader inicial (`ClipLoader`) mientras monta la aplicación. Se importa como export nombrado `import { ClipLoader } from "react-spinners"` para compatibilidad con Vite. |
+| **@supabase/supabase-js** | Cliente usado **solo en el servidor** (`api/contact.js`) para insertar los mensajes en la tabla `contactos`. |
+| **Google Fonts** | **Inter** (títulos 700, subtítulos 600, body 400) y **JetBrains Mono 500** para tags/skills, cargadas en `index.html`. |
 
-- Navbar fija con navegación por secciones (scroll suave) y menú mobile.
-- Hero con foto de perfil (`src/assets/foto-curriculum.png`) y CTAs de contacto; todas las secciones aparecen con animación `fade-in-up` al hacer scroll (`framer-motion`).
-- Secciones: Sobre mí, Habilidades, Experiencia, Proyectos, Educación y Contacto.
-- **Habilidades**: tarjetas del stack + gráfico RADAR (`recharts`) de competencias técnicas.
-- **Experiencia**: `@mui/lab` `Timeline` vertical alternado con puntos animados (color primary) y `Skeleton` durante la carga.
-- **Proyectos**: tarjetas con el detalle completo de cada proyecto; en **Segmentación de Clientes – Wide World Importers**, métricas animadas (`react-countup`) y `Stepper` con el pipeline `Extract → Transform → Validate → Load → Dashboard`; al final, mapa de contribuciones de GitHub (`react-github-calendar`).
-- Formulario de contacto con validación, estados de carga/éxito/error, feedback con `Alert` + `Snackbar` y guardado en Supabase.
-- Loader inicial con `react-spinners` (`ClipLoader`).
-- Diseño responsive y paleta violeta + menta.
+### Componentes de MUI utilizados y su función
+
+- `ThemeProvider` + `createTheme` (`src/theme.js`): tema oscuro centralizado, paleta violeta `#9a8cff` (primary) + menta `#5ee6c5` (secondary/success), tipografía Inter y estilos base de `MuiButton`, `MuiPaper` y `MuiAlert`.
+- `CssBaseline`: normaliza estilos base del navegador acordes al tema oscuro.
+- `Timeline`, `TimelineItem`, `TimelineOppositeContent`, `TimelineSeparator`, `TimelineConnector`, `TimelineDot`, `TimelineContent` (`@mui/lab`): línea de tiempo **vertical alternada** de la experiencia laboral, con puntos `primary` pulsantes (`pulseDot`) y fechas a ambos lados.
+- `Skeleton`: placeholders de carga en Experiencia mientras se inicializa la sección (500 ms).
+- `Stepper`, `Step`, `StepLabel`: pipeline ETL `Extract → Transform → Validate → Load → Dashboard` dentro del proyecto *Segmentación de Clientes – Wide World Importers*.
+- `Alert` + `Snackbar`: feedback de éxito/error del formulario de contacto, tanto inline en el form como notificación flotante.
+- `Box`, `Typography`: contenedores y texto con estilos del tema para el Stepper y los skeletons.
+
+### Componentes de Recharts utilizados y su función
+
+- `ResponsiveContainer`: hace que el RADAR se adapte al ancho disponible.
+- `RadarChart`: gráfico de ejes radiales con los 6 ejes de habilidades.
+- `PolarGrid` y `PolarAngleAxis`: grilla y etiquetas de cada skill.
+- `PolarRadiusAxis`: escala 0–100 del nivel.
+- `Radar`: área rellena en violeta con borde menta.
+- `Tooltip`: detalle al pasar el cursor sobre cada eje.
+
+---
+
+## Componentes del proyecto (archivo por archivo)
+
+### `src/App.jsx`
+Punto de entrada de la app. Envuelve todo con `ThemeProvider` + `CssBaseline`, muestra el loader `ClipLoader` con `useState`/`useEffect` (700 ms) y luego renderiza el layout: `Navbar`, `main` con todas las secciones y `Footer`.
+
+### `src/components/Navbar.jsx`
+Barra fija con logo «CU», enlaces a las 7 secciones (`#inicio`, `#sobre-mi`, `#habilidades`, `#experiencia`, `#proyectos`, `#educacion`, `#contacto`) con scroll suave, iconos de **LinkedIn** y **Gmail/Email**, menú hamburguesa para mobile (`useState`) y cambio de estilo al hacer scroll (`useEffect` + listener con cleanup).
+
+### `src/components/Hero.jsx`
+Presentación con nombre, rol fijo (`profile.role`), resumen, CTAs, orbes/grid de fondo y la **foto de perfil** (`src/assets/foto-curriculum.png`) dentro de un anillo degradado con badge de disponibilidad. El rol se dejó estático a pedido (sin efecto de tipeo).
+
+### `src/components/About.jsx`
+Sección «Sobre mí» con los párrafos del CV y 3 tarjetas de highlights: *Data & Cloud*, *Análisis & BI* y *Base sólida*.
+
+### `src/components/Skills.jsx`
+Tarjetas con el stack técnico agrupado (datos, código, cloud, BI) + el **gráfico RADAR** de `recharts` con los niveles de Python, SQL, ETL, Azure, Power BI y Spark.
+
+### `src/components/Experience.jsx`
+Trayectoria profesional con `@mui/lab` `Timeline` alternado: período, empresa, ubicación y bullets de logros. Muestra `Skeleton` durante la carga inicial.
+
+### `src/components/Projects.jsx`
+Las **5 tarjetas de proyectos personales** con el texto completo del CV (título, descripción, bullets con guion simple `-` y tags):
+1. *Segmentación de Clientes – Wide World Importers* (incluye métricas animadas con `react-countup` y `Stepper` del pipeline ETL).
+2. *Heladería Tucán – Desarrollo de E-commerce*.
+3. *Call Center de Servicios de Internet*.
+4. *Programación Médica y Atención al Paciente | Business Intelligence – Power BI*.
+5. *LoWiCon – Proyecto Final UTN | Sistema de Monitoreo Edilicio*.
+
+Al final de la sección se muestra el **mapa de contribuciones de GitHub** (`GitHubCalendar`) de `@nataliurena1985` en modo dark. No hay tabla de filtrado/ordenamiento: se priorizó mostrar el detalle completo de cada proyecto.
+
+### `src/components/Education.jsx`
+Educación formal, certificaciones e idiomas del CV en dos columnas con íconos.
+
+### `src/components/Contact.jsx`
+Formulario de 8 campos (nombre, email, empresa, tipo de consulta, stack, disponibilidad, presupuesto y mensaje con contador de 500 caracteres), validación HTML, estados `idle / loading / success / error`, `Alert` inline, `Snackbar` flotante y envío `POST /api/contact`. A la derecha, tarjetas de email, LinkedIn, ubicación y «¿Qué puedo aportar?».
+
+### `src/components/Footer.jsx`
+Pie con marca «CU», nombre, año automático, créditos y enlaces a LinkedIn y email.
+
+### `src/components/revealProps.js`
+Props compartidas de `framer-motion` (`initial`, `whileInView`, `viewport`, `transition`) para aplicar el mismo `fade-in-up` a todas las secciones sin repetir código.
+
+### `src/data/profile.js`
+Fuente única de contenido del CV: nombre, rol, resumen, email, LinkedIn, about, skills, experiencia, los 5 proyectos (con `description`, `bullets`, `tags`, `metrics` y `pipeline`), educación, certificaciones e idiomas.
+
+### `src/App.css` / `src/index.css` / `src/theme.js` / `index.html`
+Estilos globales y por sección, variables de color (violeta + menta), responsive, tipografías y tema MUI.
+
+### `api/contact.js` (serverless de Vercel)
+Recibe `POST /api/contact`, valida los datos en el servidor (email, campos obligatorios, tipos, longitudes), detecta si la key configurada es publishable/anon y rechaza enviarla, e inserta en `public.contactos` usando `SUPABASE_URL` + `SUPABASE_SERVICE_KEY`. **La service key nunca se expone al frontend.** Devuelve campos de diagnóstico (`detail`, `keyKind`, `missing`) para facilitar la configuración.
+
+### `supabase/contactos.sql`
+SQL para crear la tabla `public.contactos` en Supabase (columnas del formulario + `origen` y `leido`).
+
+---
 
 ## Hooks de React usados
 
 - **`useState`**
-  - `src/App.jsx`: controla el estado `loading` para mostrar el loader inicial.
-  - `src/components/Experience.jsx`: controla el estado `loading` del `Skeleton`.
-  - `src/components/Contact.jsx`: maneja estado del formulario, estado de envío (`idle/loading/success/error`), mensajes y snackbar.
-  - `src/components/Navbar.jsx`: maneja apertura/cierre del menú mobile y estado de scroll.
+  - `src/App.jsx`: estado `loading` del loader inicial.
+  - `src/components/Navbar.jsx`: menú mobile (`open`) y estado de scroll (`scrolled`).
+  - `src/components/Experience.jsx`: estado `loading` del `Skeleton`.
+  - `src/components/Contact.jsx`: valores del formulario, estado de envío (`idle/loading/success/error`), mensaje de feedback y `Snackbar`.
 - **`useEffect`**
-  - `src/App.jsx`: temporizador para ocultar el loader inicial al montar la app (con cleanup del `setTimeout`).
-  - `src/components/Experience.jsx`: temporizador para finalizar el loading state (con cleanup).
-  - `src/components/Navbar.jsx`: escucha el evento `scroll` para cambiar el estilo del navbar (con cleanup del listener).
+  - `src/App.jsx`: temporizador de 700 ms para ocultar el loader (con cleanup de `setTimeout`).
+  - `src/components/Navbar.jsx`: listener de `scroll` (con cleanup).
+  - `src/components/Experience.jsx`: temporizador de 500 ms para finalizar el `Skeleton` (con cleanup).
+
+---
 
 ## Estructura del proyecto
 
 ```text
 api/
   contact.js                 # API serverless (Vercel) para guardar contactos en Supabase
+public/
+  favicon.svg
 src/
   assets/
-    foto-curriculum.png      # Foto de perfil usada en el hero
+    foto-curriculum.png      # Foto de perfil usada en el hero y en el README
   components/
     Navbar.jsx
     Hero.jsx
@@ -68,14 +141,15 @@ src/
     Education.jsx
     Contact.jsx
     Footer.jsx
-    revealProps.js            # Props compartidas de animación whileInView
+    revealProps.js           # Props compartidas de animación whileInView
   data/
-    profile.js               # Datos del portfolio (perfil, experiencia, proyectos, etc.)
-  App.jsx                    # ThemeProvider + CssBaseline + loader (useState/useEffect)
-  App.css
-  index.css                  # Variables de color y tipografía
+    profile.js               # Todo el contenido del CV
+  App.jsx                    # ThemeProvider + CssBaseline + loader
+  App.css                    # Estilos de secciones, hero y tarjetas
+  index.css                  # Variables de color y tipografía base
   main.jsx                   # Arranque de React
-  theme.js                   # Tema MUI oscuro (Inter / paleta violeta + menta)
+  theme.js                   # Tema MUI oscuro (Inter / violeta + menta)
+index.html                   # Fuentes Google Fonts + metadatos
 supabase/
   contactos.sql              # SQL para crear la tabla de contactos
 ```
@@ -107,7 +181,7 @@ Ejecutar el SQL de `supabase/contactos.sql` en el **SQL Editor** del proyecto Su
 
 ### 2) Variables de entorno (Vercel / local)
 
-Configurar estas variables (en Vercel: Project Settings > Environment Variables):
+Configurar en **Vercel → Project Settings → Environment Variables**:
 
 ```env
 SUPABASE_URL=https://<tu-proyecto>.supabase.co
@@ -116,12 +190,11 @@ SUPABASE_SERVICE_KEY=<tu_secret_key_o_service_role_key>
 
 Notas:
 - Usar la **Secret key** / `service_role` (servidor), **no** la Publishable/anon.
-- No usar prefijo `VITE_` para la service key.
+- No usar prefijo `VITE_` para la service key (nunca va al bundle del cliente).
 - Después de cambiar variables en Vercel, hacer **Redeploy**.
+- En **Deployment Protection**, dejar «Require Login» en **OFF** para que el sitio sea público desde el celular.
 
 ### 3) Probar API localmente
-
-Para probar el formulario con la ruta `/api/contact` en local:
 
 ```bash
 npx vercel dev
@@ -134,15 +207,17 @@ npx vercel dev
 - `npm run preview`: previsualiza el build
 - `npm run lint`: ejecuta ESLint
 
-## Mejoras recientes (resumen)
+---
 
-- Reestructuración del portfolio en componentes por secciones.
-- Integración de contenido del CV en `src/data/profile.js`.
-- Mejora visual del diseño (tema oscuro, contraste, estilos).
-- Integración de formulario de contacto con Supabase + API en Vercel.
-- Incorporación de foto de perfil en el hero.
-- Integración de MUI (`Timeline`, `Stepper`, `Skeleton`, `Alert` + `Snackbar`) y tema oscuro acorde a la nueva paleta.
-- Integración de `react-spinners` para loader inicial (export nombrado para compatibilidad con Vite).
-- Tipografía Inter + JetBrains Mono.
-- Uso de hooks `useState` y `useEffect` en la UI.
-- Animaciones de scroll (`framer-motion`), métricas animadas (`react-countup`), gráfico RADAR (`recharts`) y calendario de contribuciones (`react-github-calendar`).
+## Resumen de todo lo realizado
+
+1. **Estructura y contenido**: portfolio armado desde cero en componentes por sección, con todo el contenido del CV centralizado en `src/data/profile.js`.
+2. **Navegación y redes**: navbar fija con enlaces a todas las secciones, scroll suave, menú mobile e íconos de LinkedIn y Gmail (`react-icons`).
+3. **Identidad visual**: tema oscuro con paleta violeta + menta, diseño responsive y tipografía Inter + JetBrains Mono.
+4. **Foto de perfil**: integrada en el hero (`src/assets/foto-curriculum.png`) y mostrada también en este README.
+5. **Formulario + backend**: 8 campos con validación, feedback `Alert` + `Snackbar`, API `/api/contact` en Vercel e inserción segura en Supabase (`contactos`).
+6. **MUI**: `Timeline` alternado con puntos animados, `Skeleton` de carga, `Stepper` del pipeline ETL, `Alert` y `Snackbar`.
+7. **Loader**: `ClipLoader` de `react-spinners` con import nombrado (evita pantalla en blanco en Vite).
+8. **Proyectos exactos**: los 5 proyectos personales del CV con el texto completo y bullets con guion simple `-`; se quitó la tabla `DataGrid` de filtrado/ordenamiento para mostrar directamente las tarjetas.
+9. **Visualización y animaciones**: `framer-motion` (fade-in-up al hacer scroll), `react-countup` (métricas del proyecto ETL), `recharts` (RADAR de skills) y `react-github-calendar` (contribuciones en modo dark). El efecto de tipeo del hero se descartó y el rol quedó como texto fijo.
+10. **Deploy y documentación**: publicación en Vercel desde GitHub, esta documentación completa y verificación de build y render sin errores de consola.
